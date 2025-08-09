@@ -1,0 +1,185 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Recipe Finder Design System - Food-inspired color palette with HSL values */
+
+@layer base {
+  :root {
+    /* Background gradients and base colors */
+    --background: 42 100% 97%;
+    --foreground: 25 25% 15%;
+
+    /* Card system with subtle food-inspired tones */
+    --card: 0 0% 100%;
+    --card-foreground: 25 25% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 25 25% 15%;
+
+    /* Primary - Warm orange/red for food theme */
+    --primary: 15 85% 55%;
+    --primary-foreground: 0 0% 98%;
+    --primary-glow: 25 95% 65%;
+
+    /* Secondary - Fresh green for healthy eating */
+    --secondary: 125 35% 45%;
+    --secondary-foreground: 0 0% 98%;
+
+    /* Muted tones */
+    --muted: 42 30% 95%;
+    --muted-foreground: 25 15% 45%;
+
+    /* Accent - Warm cream/yellow */
+    --accent: 42 85% 85%;
+    --accent-foreground: 25 25% 15%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    /* Borders and inputs with warm tones */
+    --border: 42 40% 88%;
+    --input: 42 40% 92%;
+    --ring: 15 85% 55%;
+
+    --radius: 0.75rem;
+
+    /* Gradients for beautiful backgrounds */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-food: linear-gradient(135deg, hsl(15 85% 55%), hsl(25 90% 65%), hsl(35 85% 75%));
+    --gradient-fresh: linear-gradient(135deg, hsl(125 35% 45%), hsl(135 40% 55%));
+    --gradient-subtle: linear-gradient(180deg, hsl(42 100% 97%), hsl(42 50% 94%));
+
+    /* Shadows with primary color glow */
+    --shadow-food: 0 10px 30px -10px hsl(var(--primary) / 0.3);
+    --shadow-card: 0 4px 20px -4px hsl(var(--primary) / 0.15);
+    --shadow-glow: 0 0 40px hsl(var(--primary-glow) / 0.4);
+
+    /* Animation timing */
+    --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-bounce: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+    --sidebar-background: 42 60% 96%;
+    --sidebar-foreground: 25 25% 25%;
+    --sidebar-primary: 15 85% 55%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 42 50% 92%;
+    --sidebar-accent-foreground: 25 25% 25%;
+    --sidebar-border: 42 40% 88%;
+    --sidebar-ring: 15 85% 55%;
+  }
+
+  .dark {
+    --background: 25 30% 8%;
+    --foreground: 42 80% 92%;
+
+    --card: 25 25% 12%;
+    --card-foreground: 42 80% 92%;
+
+    --popover: 25 25% 12%;
+    --popover-foreground: 42 80% 92%;
+
+    --primary: 25 90% 65%;
+    --primary-foreground: 25 30% 8%;
+    --primary-glow: 35 95% 75%;
+
+    --secondary: 125 30% 35%;
+    --secondary-foreground: 42 80% 92%;
+
+    --muted: 25 20% 15%;
+    --muted-foreground: 42 40% 65%;
+
+    --accent: 35 70% 25%;
+    --accent-foreground: 42 80% 92%;
+
+    --destructive: 0 75% 55%;
+    --destructive-foreground: 42 80% 92%;
+
+    --border: 25 20% 18%;
+    --input: 25 20% 18%;
+    --ring: 25 90% 65%;
+
+    /* Dark mode gradients */
+    --gradient-primary: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary-glow)));
+    --gradient-food: linear-gradient(135deg, hsl(25 90% 65%), hsl(35 85% 75%), hsl(45 80% 85%));
+    --gradient-fresh: linear-gradient(135deg, hsl(125 30% 35%), hsl(135 35% 45%));
+    --gradient-subtle: linear-gradient(180deg, hsl(25 30% 8%), hsl(25 25% 12%));
+
+    --sidebar-background: 25 25% 10%;
+    --sidebar-foreground: 42 60% 85%;
+    --sidebar-primary: 25 90% 65%;
+    --sidebar-primary-foreground: 25 30% 8%;
+    --sidebar-accent: 25 20% 15%;
+    --sidebar-accent-foreground: 42 60% 85%;
+    --sidebar-border: 25 20% 18%;
+    --sidebar-ring: 25 90% 65%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-gradient-to-br from-background to-muted text-foreground;
+    background-attachment: fixed;
+  }
+
+  /* Custom animations for recipe app */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  @keyframes shimmer {
+    0% { background-position: -200px 0; }
+    100% { background-position: calc(200px + 100%) 0; }
+  }
+
+  @keyframes bounce-in {
+    0% { transform: scale(0.3); opacity: 0; }
+    50% { transform: scale(1.05); }
+    70% { transform: scale(0.9); }
+    100% { transform: scale(1); opacity: 1; }
+  }
+}
+
+@layer components {
+  /* Recipe card hover effects */
+  .recipe-card {
+    @apply transform transition-all duration-300 hover:scale-105 hover:shadow-2xl;
+    box-shadow: var(--shadow-card);
+  }
+
+  .recipe-card:hover {
+    box-shadow: var(--shadow-food);
+  }
+
+  /* Ingredient input with focus glow */
+  .ingredient-input {
+    @apply transition-all duration-300 focus:ring-4 focus:ring-primary/20 focus:shadow-lg;
+  }
+
+  /* Floating animation for decorative elements */
+  .float-animation {
+    animation: float 6s ease-in-out infinite;
+  }
+
+  /* Shimmer loading effect */
+  .shimmer {
+    background: linear-gradient(
+      90deg,
+      hsl(var(--muted)) 0%,
+      hsl(var(--accent)) 50%,
+      hsl(var(--muted)) 100%
+    );
+    background-size: 200px 100%;
+    animation: shimmer 1.5s infinite;
+  }
+
+  /* Bounce in animation for recipe cards */
+  .bounce-in {
+    animation: bounce-in 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+  }
+}
